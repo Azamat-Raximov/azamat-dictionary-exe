@@ -1,0 +1,64 @@
+{
+  "name": "azamat-dictionary",
+  "version": "1.0.0",
+  "description": "Azamat Dictionary - English-Uzbek Offline Dictionary",
+  "main": "src/main.js",
+  "author": "Azamat Raximov",
+  "private": true,
+  "scripts": {
+    "build:win": "electron-builder --win --x64"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "sql.js": "^1.12.0"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "uz.azamatlugat.dictionary",
+    "productName": "Azamat Dictionary",
+    "copyright": "Copyright © 2025 Azamat Raximov",
+    "icon": "build-resources/icon.ico",
+    "files": [
+      "src/**/*",
+      "frontend/**/*",
+      "node_modules/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "database/waio_dictionary.db",
+        "to": "waio_dictionary.db"
+      }
+    ],
+    "asar": true,
+    "asarUnpack": ["**/node_modules/sql.js/dist/**"],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build-resources/icon.ico",
+      "sign": null,
+      "signingHashAlgorithms": null
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "build-resources/icon.ico",
+      "uninstallerIcon": "build-resources/icon.ico",
+      "installerHeaderIcon": "build-resources/icon.ico",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Azamat Dictionary"
+    },
+    "directories": {
+      "buildResources": "build-resources",
+      "output": "dist-electron"
+    }
+  }
+}

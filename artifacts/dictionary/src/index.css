@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: 'Manrope', sans-serif; /* Using Manrope for headlines */
+  --font-manrope: 'Manrope', sans-serif;
+  --font-inter: 'Inter', sans-serif;
+
+  --color-background: var(--surface);
+  --color-foreground: var(--on-surface);
+  
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--on-primary);
+  
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: #ffffff;
+  
+  --color-muted: var(--surface-container-high);
+  --color-muted-foreground: var(--on-surface-variant);
+  
+  --color-accent: var(--secondary-container);
+  --color-accent-foreground: var(--on-secondary-container);
+  
+  --color-card: var(--surface-container-lowest);
+  --color-card-foreground: var(--on-surface);
+  
+  --color-border: var(--surface-container-high);
+  --color-input: var(--surface-container-highest);
+  --color-ring: var(--primary);
+
+  --color-surface: var(--surface);
+  --color-surface-lowest: var(--surface-container-lowest);
+  --color-surface-low: var(--surface-container-low);
+  --color-surface-high: var(--surface-container-high);
+  --color-surface-highest: var(--surface-container-highest);
+  --color-primary-container: var(--primary-container);
+  --color-tertiary: var(--tertiary);
+}
+
+:root {
+  --surface: #f9f9fb;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f3f3f5;
+  --surface-container-high: #e8e8ea;
+  --surface-container-highest: #e2e2e4;
+  --primary: #000666;
+  --primary-container: #1a237e;
+  --on-primary: #ffffff;
+  --secondary: #006b5f;
+  --secondary-container: #8df5e4;
+  --on-secondary-container: #007165;
+  --on-surface: #1a1c1d;
+  --on-surface-variant: #454652;
+  --tertiary: #380b00;
+
+  --radius: 0.375rem; /* rounded-md */
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased font-sans selection:bg-primary/20 selection:text-primary;
+  }
+  
+  /* No explicit borders as per the No-Line rule */
+  .no-border-sections > * {
+    border: none !important;
+  }
+
+  /* Dictionary Specific Global Styles */
+  .dict-examples p {
+    @apply mb-3 relative pl-4 text-muted-foreground leading-relaxed font-inter;
+  }
+  .dict-examples p:last-child {
+    @apply mb-0;
+  }
+  .dict-examples strong {
+    @apply font-semibold text-foreground mr-1;
+  }
+  .dict-examples i {
+    @apply text-muted-foreground font-inter italic;
+  }
+}
